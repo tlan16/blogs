@@ -1,5 +1,5 @@
 base_url = "https://tlan16.github.io/blogs"
-title = "My Blog"
+title = "Frank Lan Blog"
 compile_sass = false
 build_search_index = false
 generate_feeds = true
