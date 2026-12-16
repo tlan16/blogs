@@ -1,4 +1,4 @@
-name: Deploy Quartz site to GitHub Pages
+name: Deploy Zola site to GitHub Pages
 on:
   push:
     branches: [main]
@@ -14,10 +14,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@zola
+      - run: zola build
+      - uses: actions/upload-pages-artifact@v3
         with:
-          fetch-depth: 0
-      - uses: quartz-community/action@v1
+          path: public
   deploy:
     needs: build
     environment:
@@ -26,4 +28,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
