@@ -1,4 +1,4 @@
-base_url = "https://tlan16.github.io/blogs"
+base_url = "https://blog.franklan.org"
 title = "Frank Lan Blog"
 compile_sass = false
 build_search_index = false
