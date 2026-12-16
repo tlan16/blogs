@@ -1,4 +1,4 @@
-base_url = "https://<username>.github.io/blogs"
+base_url = "https://tlan16.github.io/blogs"
 title = "My Blog"
 compile_sass = false
 build_search_index = false
