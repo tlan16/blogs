@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -15,6 +15,53 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Strip Glean metadata and add missing Zola front matter
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, re
+
+          for path in sorted(pathlib.Path("content").rglob("*.md")):
+              if path.name == "_index.md":
+                  continue
+              orig = path.read_text(encoding="utf-8")
+              text = orig
+
+              # Remove Glean provenance front matter and Co-authored footer
+              text = re.sub(r"\A---\r?\nglean_provenance:[^\n]*\r?\n---\r?\n", "", text)
+              text = re.sub(r"(?m)^glean_provenance:[^\n]*\r?\n", "", text)
+              text = re.sub(r"\r?\n*\*Co-authored with AI from Glean[^\n]*\*\s*\Z", "\n", text)
+
+              # Add TOML front matter if missing and filename starts with YYYY-MM-DD
+              if not re.match(r"\A(\+\+\+|---)\r?\n", text):
+                  m_date = re.match(r"^(\d{4}-\d{2}-\d{2})(?:[-_](.+))?$", path.stem)
+                  if m_date:
+                      date_str, slug_part = m_date.group(1), m_date.group(2)
+                      m_h1 = re.match(r"\A\s*#\s+([^\n]+)\r?\n+", text)
+                      if m_h1:
+                          title = m_h1.group(1).strip()
+                          body = text[m_h1.end():]
+                      else:
+                          title = (slug_part or date_str).replace("-", " ").replace("_", " ").strip()
+                          body = text.lstrip("\r\n")
+                      fm = f"+++\ntitle = {json.dumps(title, ensure_ascii=False)}\ndate = {date_str}\n+++\n\n"
+                      text = fm + body
+
+              if text != orig:
+                  path.write_text(text, encoding="utf-8")
+                  print(f"Updated {path}")
+          EOF
+
+      - name: Commit normalized content
+        run: |
+          if [ -n "$(git status --porcelain content)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content
+            git commit -m "chore: strip Glean metadata and add missing Zola front matter [skip ci]"
+            git push
+          fi
+
       - uses: taiki-e/install-action@zola
       - run: zola build
       - uses: actions/upload-pages-artifact@v5
