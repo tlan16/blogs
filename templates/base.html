@@ -26,5 +26,8 @@
     <a href="https://franklan.org/">Who I am</a>
   </header>
   <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <a href="{{ get_url(path='license', trailing_slash=true) }}">License: GNU AFFERO GENERAL PUBLIC LICENSE Version 3</a>
+  </footer>
 </body>
 </html>
