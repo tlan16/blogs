@@ -20,7 +20,11 @@
   </style>
 </head>
 <body>
-  <header><a href="{{ config.base_url }}">{{ config.title }}</a></header>
+  <header>
+    <a href="{{ config.base_url }}">{{ config.title }}</a>
+    <br>
+    <a href="https://franklan.org/">Who I am</a>
+  </header>
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>
