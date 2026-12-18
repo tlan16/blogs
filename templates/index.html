@@ -9,8 +9,15 @@
 {% endfor %}
 </ul>
 <nav class="pagination">
-  {% if paginator.previous %}<a href="{{ paginator.previous }}">Prev</a>{% endif %}
-  <span>{{ paginator.current_index }} / {{ paginator.number_pagers }}</span>
-  {% if paginator.next %}<a href="{{ paginator.next }}">Next</a>{% endif %}
+  {% if paginator and paginator.number_pagers > 1 %}
+  <nav class="pagination">
+    {% if paginator.previous %}
+    <a href="{{ paginator.previous }}">Previous</a>
+    {% endif %}
+    {% if paginator.next %}
+    <a href="{{ paginator.next }}">Next</a>
+    {% endif %}
+  </nav>
+  {% endif %}
 </nav>
 {% endblock %}
