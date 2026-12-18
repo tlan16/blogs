@@ -1,7 +1,7 @@
----
-glean_provenance: {"generation_id":"54af5876bf774223afd87c7683b3ca2a.1","generated_at":"2026-12-18T23:26:57Z","model":"Glean Assistant 577.50"}
----
-# Reliable Chinese Novel Chapter Detection in Pure C Without a Regex Engine
++++
+title = "Reliable Chinese Novel Chapter Detection in Pure C Without a Regex Engine"
+date = 2026-12-19
++++
 
 Plain-text Chinese novels have no standard table-of-contents metadata. A naive regex like `第.*章` quickly breaks on real books: it splits chapters in the middle of dialogue, gets tricked by phrases like `第一节课` or `第一部分`, creates hundreds of empty entries when a file begins with a pasted table of contents, or fails entirely on novels that use numbered headings like `1、标题`.
 
@@ -32,5 +32,3 @@ Finally, any single chapter exceeding 30 KB of UTF-8 text is automatically divid
 ## Performance and Footprint
 
 Written as direct UTF-8 pointer checks in C with zero regex compilation overhead, the entire module compiles to a few kilobytes of machine code, processes multi-megabyte novels in milliseconds, and has no JNI or platform dependencies.
-
-*Co-authored with AI from Glean · gen:54af5876bf774223afd87c7683b3ca2a.1 · 2026-12-18T23:26:57Z*

@@ -1,7 +1,7 @@
----
-glean_provenance: {"generation_id":"3da2bee003e34c80a7fc10cee932276b.1","generated_at":"2026-12-18T23:26:57Z","model":"Glean Assistant 577.50"}
----
-# Surgical Ad and Watermark Removal for Chinese Web-Novel TXT Files in Pure C
++++
+title = "Surgical Ad and Watermark Removal for Chinese Web-Novel TXT Files in Pure C"
+date = 2026-12-20
++++
 
 Downloaded Chinese `.txt` novels almost always carry residue from scraping and mirror sites: URLs, obfuscated full-width domains, bookmark prompts, pagination stubs, decorative dividers, and invisible zero-width watermark characters. In a visual reader, these lines are merely annoying; in an audio TTS reader, the synthesizer reads every URL and site banner aloud character by character, which immediately ruins the experience.
 
@@ -36,5 +36,3 @@ Two length-bounded tables catch recurring scrape artifacts without risking norma
 Hardcoded keyword lists will always miss new or obscure mirror sites that stamp a unique footer at the end of every chapter. As a final pass, the cleaner hashes every remaining non-heading line between 8 and 60 codepoints into a small open-addressed FNV-1a hash table. Any line that appears verbatim five or more times across the same book is stripped automatically.
 
 Keeping the length floor at 8 codepoints avoids touching common short dialogue lines, while catching custom site watermarks with zero hardcoded domain maintenance. Because `txt_cleaner.c` depends only on the C standard library, it can be reused directly in any CLI tool, server pipeline, or mobile app.
-
-*Co-authored with AI from Glean · gen:3da2bee003e34c80a7fc10cee932276b.1 · 2026-12-18T23:26:57Z*

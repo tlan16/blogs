@@ -1,7 +1,7 @@
----
-glean_provenance: {"generation_id":"3ffcbde67c9f4eafa04d760577b6adb7.1","generated_at":"2026-12-18T23:26:57Z","model":"Glean Assistant 577.50"}
----
-# Rolling Our Own Charset Detection and GB18030-to-UTF-8 Transcoder in Pure C
++++
+title = "Rolling Our Own Charset Detection and GB18030-to-UTF-8 Transcoder in Pure C"
+date = 2026-12-18
++++
 
 Importing plain-text Chinese novels on Android sounds simple until you open a file downloaded from an older archive and see a screen full of garbled characters. In practice, Chinese `.txt` novels arrive in a handful of encodings: UTF-8 (with or without a BOM), UTF-16LE, UTF-16BE, and legacy GBK or GB18030.
 
@@ -31,5 +31,3 @@ At runtime, the decoder unpacks the 48 KB table on demand only when a GB18030 fi
 ## Keeping It Reusable
 
 By avoiding JNI, Android headers, and external compression libraries inside `txt_charset.c`, the module compiles cleanly with any C compiler and drops into other projects with a single `frank_decode_to_utf8()` call. Everything persisted to disk after import stays uniform UTF-8, simplifying every downstream stage.
-
-*Co-authored with AI from Glean · gen:3ffcbde67c9f4eafa04d760577b6adb7.1 · 2026-12-18T23:26:57Z*
