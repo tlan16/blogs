@@ -1,4 +1,3 @@
-glean_provenance: {"generation_id":"408cf0ba0be44d30ac49650e35e79883.1","generated_at":"2026-12-19T03:48:41Z","model":"Glean Assistant 577.59"}
 +++
 title = "Upgrading SukiSU-Ultra to SukiSU-Nova Without Losing Modules"
 date = 2026-12-19
@@ -77,5 +76,3 @@ adb shell "su -c 'rm -rf /data/adb/neozygisk'"
 ## Note on Mounting `/system` Modules
 
 KernelSU 3.x and SukiSU-Nova delegate `/system` overlay mounting to a separate metamodule. Script-only modules work immediately, but any module shipping a `system/` directory (such as a `/system/priv-app` companion) will not mount until a single global metamodule such as `meta-magic_mount` or `meta-overlayfs` is installed. Check `/data/adb/metamodule` if a module's `system/` files do not appear after boot.
-
-*Co-authored with AI from Glean · gen:408cf0ba0be44d30ac49650e35e79883.1 · 2026-12-19T03:48:41Z*

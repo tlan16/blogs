@@ -1,4 +1,3 @@
-glean_provenance: {"generation_id":"eb02f21b7be74403bc4e906a52c1ad51.1","generated_at":"2026-12-19T03:48:41Z","model":"Glean Assistant 577.59"}
 +++
 title = "Reaching STRONG Play Integrity with Built-in Zygisk Enabled"
 date = 2026-12-19
@@ -70,5 +69,3 @@ When enabling Zygisk drops Play Integrity from `STRONG` to `BASIC`:
 * Always confirm the Zygisk-OFF baseline first so you do not waste time debugging keyboxes or patch dates.
 * Run `ksud zygisk modules` to see every `.so` actually injected—hybrid modules that ship both a native daemon and a `zygisk/` folder are easy to overlook because they work fine with Zygisk OFF.
 * Test Built-in Zygisk with zero injected modules before blaming the Zygisk implementation itself.
-
-*Co-authored with AI from Glean · gen:eb02f21b7be74403bc4e906a52c1ad51.1 · 2026-12-19T03:48:41Z*
