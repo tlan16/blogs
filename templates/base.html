@@ -7,7 +7,14 @@
   <title>{% block title %}{{ config.title }}{% endblock %}</title>
   <style>
     :root { color-scheme: light dark; }
-    body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif; }
+    body {
+      max-width: 720px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, sans-serif;
+      font-size: clamp(1rem, calc(0.96rem + 0.2vw), 1.125rem);
+      line-height: 1.6;
+    }
     header { margin-bottom: 2rem; }
     ul.posts { list-style: none; padding: 0; }
     ul.posts li { display: flex; gap: 1rem; margin: 0.5rem 0; }
