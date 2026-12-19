@@ -1,6 +1,6 @@
 +++
 title = "Surgical Ad and Watermark Removal for Chinese Web-Novel TXT Files in Pure C"
-date = 2026-12-20
+date = 2026-12-19
 +++
 
 Downloaded Chinese `.txt` novels almost always carry residue from scraping and mirror sites: URLs, obfuscated full-width domains, bookmark prompts, pagination stubs, decorative dividers, and invisible zero-width watermark characters. In a visual reader, these lines are merely annoying; in an audio TTS reader, the synthesizer reads every URL and site banner aloud character by character, which immediately ruins the experience.

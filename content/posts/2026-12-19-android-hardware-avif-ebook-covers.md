@@ -1,6 +1,6 @@
 +++
 title = "Zero-Dependency Hardware AVIF Encoding for Ebook Covers on Android"
-date = 2026-12-21
+date = 2026-12-19
 +++
 
 Android has supported native AVIF decoding in `ImageDecoder` and `BitmapFactory` since Android 12 (API 31), but encoding remains asymmetric: `Bitmap.CompressFormat` and NDK `AndroidBitmap_compress` still only offer JPEG, PNG, and WebP. Bundling `libavif` plus a software AV1 encoder like `libaom` or `rav1e` adds megabytes to the APK, which defeats the goal of saving disk space on book covers.
