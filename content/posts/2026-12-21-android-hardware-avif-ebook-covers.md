@@ -1,7 +1,7 @@
----
-glean_provenance: {"generation_id":"d6c7ff6275c34f018d72faa5c22007a8.1","generated_at":"2026-12-19T00:39:56Z","model":"Glean Assistant 577.59"}
----
-# Zero-Dependency Hardware AVIF Encoding for Ebook Covers on Android
++++
+title = "Zero-Dependency Hardware AVIF Encoding for Ebook Covers on Android"
+date = 2026-12-21
++++
 
 Android has supported native AVIF decoding in `ImageDecoder` and `BitmapFactory` since Android 12 (API 31), but encoding remains asymmetric: `Bitmap.CompressFormat` and NDK `AndroidBitmap_compress` still only offer JPEG, PNG, and WebP. Bundling `libavif` plus a software AV1 encoder like `libaom` or `rav1e` adds megabytes to the APK, which defeats the goal of saving disk space on book covers.
 
@@ -36,5 +36,3 @@ On a real 144.7 KB EPUB cover downscaled to `300x400` (which compressed to 38 KB
 * Lowering the VBR target to `48 kbps` and explicitly setting I-frame QP bounds (`KEY_VIDEO_QP_I_MIN` and `KEY_VIDEO_QP_I_MAX`, using AV1's `0..255` qindex scale) to `150..210` brought the same `300x400` cover down to 36.3 KB in 164 ms end-to-end.
 
 Inspecting the first 16 bytes of the output file (`00 00 00 1c 66 74 79 70 61 76 69 66 ...`, `ftypavif`) confirms a valid hardware-encoded AVIF file without adding a single byte of native codec library overhead to the APK.
-
-*Co-authored with AI from Glean · gen:d6c7ff6275c34f018d72faa5c22007a8.1 · 2026-12-19T00:39:56Z*
